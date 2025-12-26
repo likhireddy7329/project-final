@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ServiceConnect Portal</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="logo">ServiceConnect</div>
+      <nav class="role-nav">
+        <button class="role-tab active" data-role="search">Browse Services</button>
+        <button class="role-tab" data-role="jobs">Post a Job</button>
+        <button class="role-tab" data-role="contracts">My Contracts</button>
+        <button class="role-tab" data-role="profile">My Profile</button>
+      </nav>
+      <div class="user-info">
+        <span id="welcomeText"></span>
+        <button id="logoutBtn" class="btn-logout">Logout</button>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Connect with the Right Professionals</h1>
+        <p>Search services, post jobs, hire professionals, and manage your projects.</p>
+      </div>
+      <div class="hero-search">
+        <input
+          id="searchKeyword"
+          type="text"
+          placeholder="Search by title, skill, category..."
+        />
+        <button id="searchBtn">Search</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- BROWSE SERVICES VIEW -->
+    <section id="view-search" class="view">
+      <div class="filters">
+        <h2>Filters</h2>
+        <div class="filter-row">
+          <select id="filterCategory">
+            <option value="all">All categories</option>
+            <option value="design">Design</option>
+            <option value="development">Development</option>
+            <option value="home">Home services</option>
+            <option value="consulting">Consulting</option>
+            <option value="marketing">Marketing</option>
+          </select>
+
+          <select id="filterType">
+            <option value="all">All types</option>
+            <option value="hourly">Hourly rate</option>
+            <option value="fixed">Fixed price</option>
+          </select>
+
+          <select id="filterLocation">
+            <option value="all">Anywhere</option>
+            <option value="remote">Remote</option>
+            <option value="onsite">On-site</option>
+          </select>
+
+          <select id="filterRating">
+            <option value="all">All ratings</option>
+            <option value="4.5">4.5+ stars</option>
+            <option value="4.0">4.0+ stars</option>
+            <option value="3.5">3.5+ stars</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="results">
+        <div class="results-header">
+          <h2>Available Services</h2>
+          <span id="resultsCount">0 items</span>
+        </div>
+        <div id="cardContainer" class="card-list">
+          <!-- Cards rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- POST A JOB VIEW -->
+    <section id="view-jobs" class="view hidden">
+      <div class="section-header">
+        <h2>Post a Job</h2>
+        <p>Describe your project and get proposals from professionals.</p>
+      </div>
+
+      <div class="form-card">
+        <form id="jobPostForm">
+          <div class="form-group">
+            <label for="jobTitle">Job Title *</label>
+            <input type="text" id="jobTitle" placeholder="e.g., Build a Responsive Website" required />
+          </div>
+
+          <div class="form-group">
+            <label for="jobCategory">Category *</label>
+            <select id="jobCategory" required>
+              <option value="">Select category</option>
+              <option value="design">Design</option>
+              <option value="development">Development</option>
+              <option value="home">Home services</option>
+              <option value="consulting">Consulting</option>
+              <option value="marketing">Marketing</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="jobDescription">Description *</label>
+            <textarea id="jobDescription" rows="5" placeholder="Describe your project requirements..." required></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="jobBudget">Budget (₹) *</label>
+              <input type="number" id="jobBudget" placeholder="10000" required />
+            </div>
+
+            <div class="form-group">
+              <label for="jobDuration">Duration *</label>
+              <input type="text" id="jobDuration" placeholder="e.g., 2 weeks" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="jobSkills">Required Skills (comma-separated)</label>
+            <input type="text" id="jobSkills" placeholder="HTML, CSS, JavaScript" />
+          </div>
+
+          <button type="submit" class="btn-primary">Post Job</button>
+        </form>
+      </div>
+
+      <div class="section-header" style="margin-top: 30px;">
+        <h2>Your Posted Jobs</h2>
+      </div>
+      <div id="myJobsList" class="jobs-list">
+        <!-- Posted jobs rendered here -->
+      </div>
+    </section>
+
+    <!-- MY CONTRACTS VIEW -->
+    <section id="view-contracts" class="view hidden">
+      <div class="section-header">
+        <h2>My Contracts</h2>
+        <p>Track ongoing and completed projects.</p>
+      </div>
+
+      <div class="contracts-grid" id="contractsList">
+        <!-- Contracts rendered here -->
+      </div>
+    </section>
+
+    <!-- MY PROFILE VIEW -->
+    <section id="view-profile" class="view hidden">
+      <div class="section-header">
+        <h2>My Profile</h2>
+        <p>Manage your account information and preferences.</p>
+      </div>
+
+      <div class="profile-grid">
+        <div class="profile-card">
+          <h3>Personal Information</h3>
+          <div class="profile-info">
+            <div class="info-row">
+              <span class="label">Name:</span>
+              <span class="value" id="profileName">-</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Email:</span>
+              <span class="value" id="profileEmail">-</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Member Since:</span>
+              <span class="value" id="profileJoined">December 2025</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-card">
+          <h3>Activity Summary</h3>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value" id="statJobs">0</div>
+              <div class="stat-label">Jobs Posted</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="statContracts">0</div>
+              <div class="stat-label">Active Contracts</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="statCompleted">0</div>
+              <div class="stat-label">Completed</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="statReviews">0</div>
+              <div class="stat-label">Reviews Given</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-card">
+          <h3>Preferences</h3>
+          <div class="form-group">
+            <label>
+              <input type="checkbox" id="prefEmailNotif" checked />
+              Email notifications for new proposals
+            </label>
+          </div>
+          <div class="form-group">
+            <label>
+              <input type="checkbox" id="prefSMS" />
+              SMS alerts for urgent updates
+            </label>
+          </div>
+          <button class="btn-primary" onclick="alert('Preferences saved!')">Save Preferences</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>ServiceConnect</h4>
+        <p>Your trusted marketplace for professional services.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <a href="#">About Us</a>
+        <a href="#">How It Works</a>
+        <a href="#">FAQs</a>
+      </div>
+      <div class="footer-section">
+        <h4>Support</h4>
+        <a href="#">Contact Support</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 ServiceConnect – All rights reserved
+    </div>
+  </footer>
+
+  <script src="index.js"></script>
+</body>
+</html>
